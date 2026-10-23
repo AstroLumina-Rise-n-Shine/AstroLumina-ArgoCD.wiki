@@ -18,6 +18,7 @@ flowchart LR
 | Page | Purpose |
 |---|---|
 | [Bootstrap](Bootstrap) | Full install order: ArgoCD itself, Doppler operator, `ghcr-secret`, AppSets, first SYNC |
+| [Guide](Guide) | Prerequisites, ArgoCD concepts, installation rationale, repo wiring, and day-2 operations |
 
 ## Layout
 
@@ -25,7 +26,7 @@ flowchart LR
 - `apps/` — two ApplicationSets (one per source repo), each stamping three per-environment Applications (`development`, `staging`, `production`), all with manual sync:
   - `apps/astrolumina-kubernetes.yaml` — Kustomize env directories from the Kubernetes repo (staging/production carry blue + green Deployments; a live flip is a git commit changing the `53-live-services.yaml` selectors, then SYNC).
   - `apps/astrolumina-helm.yaml` — Helm releases (`helm template` with `values.yaml` + the env values file; blue/green via per-service `blueGreen.liveColors` and `imageTags` in the values file).
-- `ARGOCD.md` — the theory, install and day-2 guide (see especially its **§0 prerequisites** before any first SYNC).
+- [Guide](Guide) — the theory, install and day-2 guide (see especially its **§0 prerequisites** before any first SYNC).
 
 ## What ArgoCD is (and is not)
 

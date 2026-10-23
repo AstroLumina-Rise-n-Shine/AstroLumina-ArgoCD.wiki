@@ -6,7 +6,7 @@ The exact install order. Nothing below works until the ArgoCD UI answers with yo
 export K8S_CP_CONN=$(doppler secrets get K8S_CP_CONN --plain --project astrolumina --config prd)
 ```
 
-## Before anything: prerequisites (ARGOCD.md §0)
+## Before anything: prerequisites ([Guide](Guide) §0)
 
 ArgoCD syncs **exactly what is in git** — no selective apply. Three things must be completed in the source repos before pointing production at them:
 
@@ -136,4 +136,4 @@ ssh "$K8S_CP_CONN" -- "kubectl apply -f -" < apps/astrolumina-helm.yaml
 
 Both stamp three Applications per source repo (`astrolumina-kubernetes-{development,staging,production}` and `astrolumina-helm-{development,staging,production}`), `targetRevision: HEAD`, `CreateNamespace=true`, **manual sync** on all (no `automated` block on purpose). Open the ArgoCD UI, review the diff per app, and press **SYNC** — staging first, production last, development whenever. Tick PRUNE at sync time to delete cluster objects removed from git.
 
-Day-2 sync discipline (ARGOCD.md §5b): production should graduate to a pinned `targetRevision` tag instead of `HEAD`, and automated sync + `selfHeal: true` only after the manual promotion flow feels boring.
+Day-2 sync discipline ([Guide](Guide) §5b): production should graduate to a pinned `targetRevision` tag instead of `HEAD`, and automated sync + `selfHeal: true` only after the manual promotion flow feels boring.
